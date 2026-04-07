@@ -12,7 +12,7 @@ export const useScheduleGenerator = () => {
    const activePeople = state.people.filter(p => p.name.toLowerCase() !== 'guilherme');
 
     if (activePeople.length < 2) {
-      alert('Adicione ao menos 2 pessoas (além de Guilherme) para gerar a escala.');
+      alert('Adicione ao menos 2 pessoas para gerar a escala.');
       return;
     }
 
