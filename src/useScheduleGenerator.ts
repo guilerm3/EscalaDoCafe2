@@ -9,9 +9,10 @@ export const useScheduleGenerator = () => {
   const { state, dispatch } = useApp();
 
   const generateSchedule = useCallback(async () => {
-    
-    if (state.people.length < 2) {
-      alert('Adicione ao menos 2 pessoas para gerar a escala.');
+   const activePeople = state.people.filter(p => p.name.toLowerCase() !== 'guilherme');
+
+    if (activePeople.length < 2) {
+      alert('Adicione ao menos 2 pessoas (além de Guilherme) para gerar a escala.');
       return;
     }
 
@@ -45,7 +46,7 @@ export const useScheduleGenerator = () => {
     const calendar: CalendarDay[] = [];
 
     // Preparar lista de pessoas conforme modo selecionado
-    let assignmentList = state.people.map(p => p.name);
+    let assignmentList = activePeople.map(p => p.name);
     let personIndex = 0;
     const periodStr = `${state.selectedYear}-${String(state.selectedMonth + 1).padStart(2, '0')}`;
     const monthKey = STORAGE_KEYS.ALPHA_SCHEDULE(periodStr);
